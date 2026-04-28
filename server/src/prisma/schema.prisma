@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model EventRequest {
+  id             Int      @id @default(autoincrement())
+  eventType      String
+  guestsCount    Int
+  foodFormat     String
+  extras         Json
+  eventDate      DateTime
+  priceMin       Float
+  priceMax       Float
+  contactName    String
+  contactPhone   String
+  contactEmail   String?
+  companyName    String?
+  status         String   @default("new")
+  createdAt      DateTime @default(now())
+}
+
+model GalleryItem {
+  id          Int      @id @default(autoincrement())
+  eventType   String
+  title       String
+  guestsCount Int
+  photoUrls   String[]
+  eventDate   DateTime
+  isFeatured  Boolean  @default(false)
+}
+
+model PricingConfig {
+  id                   Int    @id @default(autoincrement())
+  eventType            String  @unique
+  basePricePerGuest    Float
+  seasonCoefficient    Json
+  updatedAt            DateTime @updatedAt
+}
